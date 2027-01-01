@@ -11,6 +11,7 @@
   },
   "scripts": {
     "data": "node scripts/build-data.mjs",
+    "add:codes": "node scripts/add-codes.mjs",
     "data:names": "node scripts/refresh-names.mjs",
     "dev": "npm run data && vite",
     "build": "npm run data && tsc --noEmit && vite build",

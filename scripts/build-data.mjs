@@ -7,6 +7,7 @@ const PNG = "89504e470d0a1a0a";
 const RESERVED = /^(CON|PRN|AUX|NUL|COM\d|LPT\d)$/;
 const states = JSON.parse(readFileSync("data/states.json", "utf8"));
 const names = JSON.parse(readFileSync("data/station-names.json", "utf8"));
+const extraNames = JSON.parse(readFileSync("data/extra-names.json", "utf8"));
 const missing = JSON.parse(readFileSync("data/missing.json", "utf8"));
 
 function isPng(path) {
@@ -22,7 +23,7 @@ const errors = [];
 
 function add(state, code, hasQr) {
   if (entries.has(code)) errors.push(`${code} is listed in both ${entries.get(code)[1]} and ${state}`);
-  const [name = "", lat = null, lon = null] = names[code] ?? [];
+  const [name = extraNames[code] ?? "", lat = null, lon = null] = names[code] ?? [];
   entries.set(code, [code, state, hasQr ? 1 : 0, name, lat, lon]);
 }
 
