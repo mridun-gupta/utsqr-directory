@@ -177,8 +177,11 @@ function render(station: Station): void {
 
   const title = node("h2", "", station.name || station.code);
   title.tabIndex = -1;
-  const sub = node("p", "muted", `${station.code} · ${station.stateName}`);
-  const children: Node[] = [title, sub];
+  const board = node("div", "board");
+  const plate = node("p", "board-code", station.code);
+  plate.translate = false;
+  board.append(title, node("p", "board-state", station.stateName), plate);
+  const children: Node[] = [board];
 
   if (station.hasQr) {
     const image = node("img", "qr");

@@ -54,15 +54,23 @@ button, select, a, input { touch-action: manipulation; }
 .code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 600; }
 .chip { display: inline-flex; align-items: center; gap: 0.5rem; max-width: 100%; min-height: 2.75rem; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 0.4rem 0.9rem; cursor: pointer; }
 .chip > span:last-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.chip .code { min-width: 0; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.chip .code { min-width: 0; font-size: 0.85rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
 
 .results { list-style: none; margin: 0; padding: 0; }
 .row { display: flex; gap: 0.8rem; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 0.65rem 0.2rem; cursor: pointer; }
-.code { min-width: 3.6rem; color: var(--accent); }
+.code { min-width: 3.6rem; padding: 0.1rem 0.35rem; text-align: center; background: #f7c51e; color: #000; border: 1.5px solid #000; border-radius: 0.25rem; }
 .row-name { display: flex; flex-direction: column; }
 .row-name small { color: var(--soft); }
 
 .detail { text-align: center; }
+/* The yellow name board at every Indian station: black lettering, ruled border, two posts. */
+.board { position: relative; margin: 0 0 1.9rem; padding: 0.9rem 0.8rem 0.7rem; background: #f7c51e; color: #000; border: 3px solid #000; border-radius: 0.4rem; box-shadow: inset 0 0 0 3px #f7c51e, inset 0 0 0 4px #000; font-family: "Roboto Condensed", "Arial Narrow", "Helvetica Neue Condensed", system-ui, sans-serif; font-stretch: condensed; }
+.board::before, .board::after { content: ""; position: absolute; top: calc(100% + 3px); width: 0.6rem; height: 1.2rem; background: light-dark(#14213d, #8b96ad); }
+.board::before { left: 16%; }
+.board::after { right: 16%; }
+.board h2 { margin: 0; font-size: clamp(1.6rem, 8vw, 2.3rem); line-height: 1.05; font-weight: 800; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.board-state { margin: 0.2rem 0 0; font-weight: 600; }
+.board-code { display: inline-block; margin: 0.4rem 0 0; padding: 0 0.6rem; border-top: 2px solid #000; font: 700 1.1rem ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.15em; }
 .detail .actions { justify-content: center; }
 .detail h2:focus { outline: none; }
 .detail h2:focus-visible { outline: 3px solid var(--accent); }
