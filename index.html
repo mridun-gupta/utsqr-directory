@@ -5,36 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Unofficial finder for Indian Railways station QR codes. Search by station name or code." />
   <meta name="google-site-verification" content="P0Z1WiQzzZMGnmqiBxv6RHc4nTlH_XX9mz_Z7XCDhsg" />
-  <meta name="theme-color" content="#d97706" />
+  <meta name="theme-color" content="#f9f7f2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1521" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:site_name" content="UTS QR Finder" />
   <meta property="og:title" content="UTS QR Finder - Find station QR codes fast" />
   <meta property="og:description" content="Search by station name or code and open its QR." />
   <meta property="og:url" content="https://uts-qrcode.vercel.app/" />
-  <meta property="og:image" content="https://uts-qrcode.vercel.app/assets/icons/icon-512.svg" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://uts-qrcode.vercel.app/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://uts-qrcode.vercel.app/" />
   <title>UTS QR Finder</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
-  <link rel="apple-touch-icon" href="assets/icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to search</a>
   <header class="top">
     <a class="brand" href="./">UTS QR Finder</a>
     <span class="tag">Unofficial</span>
     <button id="install" class="button" type="button" hidden>Install app</button>
   </header>
 
-  <main>
+  <main id="main">
     <h1>Find a station QR code</h1>
     <p class="muted">Works with RailOne, which replaced the UTS app.</p>
 
     <form id="search-form" class="card" role="search" autocomplete="off">
       <label for="query">Station name or code</label>
-      <input id="query" type="search" placeholder="New Delhi or NDLS" enterkeyhint="search" disabled />
+      <input id="query" type="search" placeholder="New Delhi or NDLS" enterkeyhint="search" name="q" spellcheck="false" />
       <div class="filters">
         <label class="sr-only" for="state">State or union territory</label>
         <select id="state"><option value="">All states</option></select>
@@ -42,7 +46,7 @@
       </div>
     </form>
 
-    <section id="detail" class="card detail" aria-live="polite" hidden></section>
+    <section id="detail" class="card detail" hidden></section>
 
     <p id="status" class="muted" role="status">Loading stations…</p>
     <ul id="results" class="results"></ul>
@@ -55,6 +59,8 @@
       <p>QR codes sourced from <a href="https://utsqrcode.co.in/" target="_blank" rel="noopener noreferrer">utsqrcode.co.in</a> and <a href="https://mystationqr.com/" target="_blank" rel="noopener noreferrer">MyStationQR</a>. Station names and locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>; some names from MyStationQR and <a href="https://utsqrcode.codingstark.com/" target="_blank" rel="noopener noreferrer">codingstark</a>.</p>
     </section>
   </main>
+
+  <dialog id="fullscreen" class="fullscreen" aria-label="Station QR code"></dialog>
 
   <footer>
     <a href="privacy.html">Privacy</a>

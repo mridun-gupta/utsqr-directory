@@ -17,10 +17,15 @@ const query = el<HTMLInputElement>("query");
 const stateSelect = el<HTMLSelectElement>("state");
 const results = el<HTMLUListElement>("results");
 const status = el<HTMLParagraphElement>("status");
+history.scrollRestoration = "manual";
 const detail = el<HTMLElement>("detail");
 
 let stations: Station[] = [];
 let byCode = new Map<string, Station>();
+const TITLE = document.title;
+// Where the list was when a station was opened, so Back returns there.
+let listScroll = 0;
+let opener: HTMLElement | null = null;
 
 function load(key: string): Saved[] {
   try {
@@ -54,14 +59,21 @@ function node<K extends keyof HTMLElementTagNameMap>(
   return element;
 }
 
+/** Station codes must not be "translated" by the browser. */
+function code(station: Station): HTMLSpanElement {
+  const span = node("span", "code", station.code);
+  span.translate = false;
+  return span;
+}
+
 function row(station: Station, extra = ""): HTMLLIElement {
   const item = node("li");
   const button = node("button", "row");
   button.type = "button";
   const label = node("span", "row-name", station.name || station.code);
   label.append(node("small", "", [station.stateName, extra, station.hasQr ? "" : "no QR yet"].filter(Boolean).join(" · ")));
-  button.append(node("span", "code", station.code), label);
-  button.addEventListener("click", () => show(station));
+  button.append(code(station), label);
+  button.addEventListener("click", () => open(station));
   item.append(button);
   return item;
 }
@@ -85,10 +97,10 @@ function renderSaved(): void {
     el(id).hidden = found.length === 0;
     el(`${id}-list`).replaceChildren(
       ...found.map((station) => {
-        const chip = node("button", "chip", station.code);
+        const chip = node("button", "chip");
         chip.type = "button";
-        chip.title = station.name || station.stateName;
-        chip.addEventListener("click", () => show(station));
+        chip.append(code(station), node("span", "", station.name || station.stateName));
+        chip.addEventListener("click", () => open(station));
         return chip;
       }),
     );
@@ -102,12 +114,69 @@ function action(text: string, onClick: (button: HTMLButtonElement) => void): HTM
   return button;
 }
 
-function show(station: Station, remember = true): void {
+function stationUrl(station: Station): URL {
   const url = new URL(location.href);
   url.search = new URLSearchParams({ state: station.state, station: station.code }).toString();
+  return url;
+}
+
+/** Opens a station from a tap: one history entry, so Back closes it. */
+function open(station: Station): void {
+  opener = document.activeElement as HTMLElement | null;
+  if (detail.hidden) {
+    listScroll = scrollY;
+    history.pushState({ opened: true }, "", stationUrl(station));
+  } else {
+    history.replaceState(history.state, "", stationUrl(station));
+  }
+  render(station);
+  const title = detail.querySelector("h2");
+  title?.focus({ preventScroll: true });
+  detail.scrollIntoView({ block: "start" });
+
+  const rest = load(RECENT).filter((r) => !isSame(r, station));
+  save(RECENT, [{ stateCode: station.state, stationCode: station.code }, ...rest].slice(0, 6));
+  renderSaved();
+}
+
+function hide(): void {
+  el<HTMLDialogElement>("fullscreen").close();
+  detail.hidden = true;
+  detail.replaceChildren();
+  document.title = TITLE;
+}
+
+function close(): void {
+  if ((history.state as { opened?: boolean } | null)?.opened) {
+    history.back();
+    return;
+  }
+  // Arrived from a shared link, so there is no list to go back to.
+  const url = new URL(location.href);
+  url.search = "";
   history.replaceState(null, "", url);
+  hide();
+  query.focus();
+}
+
+function enlarge(station: Station): void {
+  const dialog = el<HTMLDialogElement>("fullscreen");
+  const image = node("img");
+  image.src = qrPath(station);
+  image.alt = `Station QR code for ${station.name || station.code}`;
+  const back = node("button", "button", "Close");
+  back.type = "button";
+  back.addEventListener("click", () => dialog.close());
+  dialog.replaceChildren(node("p", "", `${station.name || station.code} (${station.code})`), image, back);
+  dialog.showModal();
+}
+
+function render(station: Station): void {
+  const url = stationUrl(station);
+  document.title = `${station.name || station.code} (${station.code}) QR | UTS QR Finder`;
 
   const title = node("h2", "", station.name || station.code);
+  title.tabIndex = -1;
   const sub = node("p", "muted", `${station.code} · ${station.stateName}`);
   const children: Node[] = [title, sub];
 
@@ -132,6 +201,15 @@ function show(station: Station, remember = true): void {
 
   const saved = () => load(FAVORITES).some((f) => isSame(f, station));
   const actions = node("div", "actions");
+  if (station.hasQr) {
+    const download = node("a", "button", "Save image");
+    download.href = qrPath(station);
+    download.download = `${station.code}-station-qr.png`;
+    actions.append(
+      action("Full screen", () => enlarge(station)),
+      download,
+    );
+  }
   actions.append(
     action(saved() ? "★ Saved" : "☆ Save", (button) => {
       const rest = load(FAVORITES).filter((f) => !isSame(f, station));
@@ -153,17 +231,12 @@ function show(station: Station, remember = true): void {
     map.rel = "noopener noreferrer";
     actions.append(map);
   }
-  children.push(actions);
+  const dismiss = action("Close", close);
+  dismiss.classList.add("dismiss");
+  children.push(actions, dismiss);
 
   detail.replaceChildren(...children);
   detail.hidden = false;
-  detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
-  if (remember) {
-    const rest = load(RECENT).filter((r) => !isSame(r, station));
-    save(RECENT, [{ stateCode: station.state, stationCode: station.code }, ...rest].slice(0, 6));
-    renderSaved();
-  }
 }
 
 function findNearby(): void {
@@ -185,6 +258,17 @@ function findNearby(): void {
   );
 }
 
+/** The station named in the address, if any. */
+const linked = () => byCode.get((new URLSearchParams(location.search).get("station") ?? "").toUpperCase());
+
+// Wired before the station list arrives, so typing and Enter are never lost.
+query.addEventListener("input", () => stations.length && renderResults());
+el<HTMLFormElement>("search-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const [first] = search(stations, query.value, stateSelect.value, 1);
+  if (first) open(first);
+});
+
 async function start(): Promise<void> {
   try {
     const response = await fetch("data/stations.json");
@@ -200,21 +284,25 @@ async function start(): Promise<void> {
     return;
   }
 
-  query.disabled = false;
-  query.addEventListener("input", renderResults);
   stateSelect.addEventListener("change", renderResults);
   el("near").addEventListener("click", findNearby);
-  el<HTMLFormElement>("search-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const [first] = search(stations, query.value, stateSelect.value, 1);
-    if (first) show(first);
+  window.addEventListener("popstate", () => {
+    const station = linked();
+    if (station) {
+      render(station);
+      return;
+    }
+    hide();
+    scrollTo(0, listScroll);
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
   });
 
   renderResults();
   renderSaved();
 
-  const shared = byCode.get((new URLSearchParams(location.search).get("station") ?? "").toUpperCase());
-  if (shared) show(shared, false);
+  const shared = linked();
+  if (shared) render(shared);
+  else if (matchMedia("(pointer: fine)").matches) query.focus();
 }
 
 let installPrompt: (Event & { prompt: () => Promise<void> }) | null = null;
