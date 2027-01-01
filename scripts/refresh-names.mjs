@@ -21,7 +21,10 @@ const round = (n) => Math.round(n * 1e4) / 1e4;
 const names = {};
 // Main-line stations win over metro or monorail nodes that reuse a code.
 const rank = (t) => (t.station === "subway" || t.station === "light_rail" || t.station === "monorail" ? 1 : 0);
-const elements = (await load()).elements.sort((a, b) => rank(a.tags) - rank(b.tags) || a.id - b.id);
+const response = await load();
+// Overpass reports a timeout or memory limit in "remark" and returns partial data.
+if (response.remark) throw new Error(`Incomplete Overpass response: ${response.remark}`);
+const elements = response.elements.sort((a, b) => rank(a.tags) - rank(b.tags) || a.id - b.id);
 
 for (const el of elements) {
   const name = el.tags["name:en"] ?? el.tags.name;

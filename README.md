@@ -15,7 +15,7 @@ This project is not linked to Indian Railways. Use station codes only as railway
 
 ## Run it
 
-Needs Node 20 or newer.
+Needs Node 22.12 or newer.
 
 ```powershell
 npm install

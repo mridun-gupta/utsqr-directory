@@ -69,7 +69,7 @@ function row(station: Station, extra = ""): HTMLLIElement {
 function renderResults(): void {
   const hits = search(stations, query.value, stateSelect.value);
   results.replaceChildren(...hits.map((s) => row(s)));
-  status.textContent = !query.value && !stateSelect.value
+  status.textContent = !query.value.trim() && !stateSelect.value
     ? `${stations.length.toLocaleString("en-IN")} station codes. Type a name or code.`
     : hits.length
       ? `${hits.length === 30 ? "First 30" : hits.length} ${hits.length === 1 ? "match" : "matches"}.`

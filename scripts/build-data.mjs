@@ -4,6 +4,7 @@ import { closeSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, wr
 import { join } from "node:path";
 
 const PNG = "89504e470d0a1a0a";
+const RESERVED = /^(CON|PRN|AUX|NUL|COM\d|LPT\d)$/;
 const states = JSON.parse(readFileSync("data/states.json", "utf8"));
 const names = JSON.parse(readFileSync("data/station-names.json", "utf8"));
 const missing = JSON.parse(readFileSync("data/missing.json", "utf8"));
@@ -32,7 +33,9 @@ for (const dir of readdirSync("qr_codes")) {
     const match = /^([A-Z0-9]+)_?\.png$/.exec(file);
     if (!match) errors.push(`Unexpected file qr_codes/${dir}/${file}`);
     else if (!isPng(join("qr_codes", dir, file))) errors.push(`Not a valid PNG: qr_codes/${dir}/${file}`);
-    else add(dir, match[1], true);
+    else if (file.includes("_") !== RESERVED.test(match[1])) {
+      errors.push(`qr_codes/${dir}/${file}: only reserved names (PRN, CON, ...) take a trailing underscore, and they must`);
+    } else add(dir, match[1], true);
   }
 }
 for (const [state, code] of missing) if (!entries.has(code)) add(state, code, false);
@@ -40,6 +43,19 @@ for (const [state, code] of missing) if (!entries.has(code)) add(state, code, fa
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
+}
+
+// A few OpenStreetMap matches point far from the station's state. Keep the name, drop the
+// position, so "Near me" and the map link never point to the wrong place.
+const median = (list) => list.sort((a, b) => a - b)[list.length >> 1];
+for (const state of Object.keys(states)) {
+  const placed = [...entries.values()].filter((s) => s[1] === state && s[4] !== null);
+  if (placed.length < 20) continue;
+  const lat = median(placed.map((s) => s[4]));
+  const lon = median(placed.map((s) => s[5]));
+  for (const s of placed) {
+    if (Math.hypot((s[4] - lat) * 111, (s[5] - lon) * 101) > 700) s[4] = s[5] = null;
+  }
 }
 
 const stations = [...entries.values()].sort((a, b) => a[0].localeCompare(b[0]));
