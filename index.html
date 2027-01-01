@@ -1,212 +1,69 @@
 <!doctype html>
 <html lang="en-IN">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="Unofficial UTS QR finder for daily commuters. Filter by state and station code to quickly find station QR codes." />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="description" content="Unofficial finder for Indian Railways station QR codes. Search by station name or code." />
   <meta name="google-site-verification" content="P0Z1WiQzzZMGnmqiBxv6RHc4nTlH_XX9mz_Z7XCDhsg" />
   <meta name="theme-color" content="#d97706" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:site_name" content="UTS QR Finder" />
-  <meta property="og:title" content="UTS QR Finder - Find Station QR Codes Fast" />
-  <meta property="og:description" content="Find UTS station QR codes by state and station code in seconds." />
+  <meta property="og:title" content="UTS QR Finder - Find station QR codes fast" />
+  <meta property="og:description" content="Search by station name or code and open its QR." />
   <meta property="og:url" content="https://uts-qrcode.vercel.app/" />
-  <meta property="og:image" content="assets/icons/icon-512.svg" />
-  <meta property="og:image:alt" content="UTS QR Finder app icon" />
+  <meta property="og:image" content="https://uts-qrcode.vercel.app/assets/icons/icon-512.svg" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="UTS QR Finder - Find Station QR Codes Fast" />
-  <meta name="twitter:description" content="Find UTS station QR codes by state and station code in seconds." />
-  <meta name="twitter:image" content="assets/icons/icon-512.svg" />
   <link rel="canonical" href="https://uts-qrcode.vercel.app/" />
-  <link rel="alternate" hreflang="en-IN" href="https://uts-qrcode.vercel.app/" />
   <title>UTS QR Finder</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icons/icon-192.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "UTS QR Finder",
-      "description": "Unofficial UTS QR finder for daily commuters.",
-      "url": "/",
-      "inLanguage": "en-IN",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "/?state={state_code}&station={station_code}",
-        "query-input": [
-          "required name=state_code",
-          "required name=station_code"
-        ]
-      }
-    }
-  </script>
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
-
 <body>
-  <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
-  <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
-
-  <header class="hero">
-    <div class="site-topbar">
-      <a class="site-title-link" href="index.html">
-        <strong>UTS QR Finder</strong>
-      </a>
-      <nav class="top-quick-links" aria-label="Quick links">
-        <a href="mailto:gmridun+utsqrcode@gmail.com">Contact</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="disclaimer.html">Disclaimer</a>
-        <a href="https://play.google.com/store/apps/details?id=org.cris.aikyam&amp;hl=en_IN" target="_blank"
-          rel="noopener noreferrer">Android App</a>
-        <a href="https://apps.apple.com/in/app/railone/id6473384334" target="_blank" rel="noopener noreferrer">iOS
-          App</a>
-      </nav>
-      <a class="site-button-github" href="https://github.com/mridun-gupta/utsqr-directory" target="_blank"
-        rel="noopener noreferrer">
-        <svg xmlns="http://www.w3.org/2000/svg" width="33" height="32" viewBox="0 0 33 32" class="logo"
-          aria-hidden="true" focusable="false">
-          <title>Github logo</title>
-          <path fill="#161514" fill-rule="evenodd"
-            d="M16.288 0C7.294 0 0 7.293 0 16.29c0 7.197 4.667 13.302 11.14 15.456.815.15 1.112-.353 1.112-.785 0-.386-.014-1.411-.022-2.77-4.531.984-5.487-2.184-5.487-2.184-.741-1.882-1.809-2.383-1.809-2.383-1.479-1.01.112-.99.112-.99 1.635.115 2.495 1.679 2.495 1.679 1.453 2.489 3.813 1.77 4.741 1.353.148-1.052.569-1.77 1.034-2.177-3.617-.411-7.42-1.809-7.42-8.051 0-1.778.635-3.233 1.677-4.371-.168-.412-.727-2.069.16-4.311 0 0 1.367-.438 4.479 1.67a15.602 15.602 0 0 1 4.078-.549 15.62 15.62 0 0 1 4.078.549c3.11-2.108 4.475-1.67 4.475-1.67.889 2.242.33 3.899.163 4.311 1.044 1.138 1.674 2.593 1.674 4.371 0 6.258-3.809 7.635-7.437 8.038.584.503 1.105 1.497 1.105 3.017 0 2.177-.02 3.934-.02 4.468 0 .436.294.943 1.12.784 6.468-2.159 11.131-8.26 11.131-15.455C32.579 7.293 25.285 0 16.288 0">
-          </path>
-        </svg>
-        <span class="text">View on GitHub</span>
-      </a>
-    </div>
-
-    <p class="eyebrow">Daily Commuter Utility</p>
-    <h1>UTS QR Finder</h1>
-    <p class="hero-copy">
-      Pick a state or union territory and station code to open the correct QR quickly.
-      Designed for fast access when you are on the move.
-    </p>
-    <div class="hero-actions">
-      <button id="install-btn" class="secondary-btn" type="button" hidden>Install App</button>
-      <p id="offline-note" class="offline-note">Works better when installed as a PWA for quick launch.</p>
-    </div>
+  <header class="top">
+    <a class="brand" href="./">UTS QR Finder</a>
+    <span class="tag">Unofficial</span>
+    <button id="install" class="button" type="button" hidden>Install app</button>
   </header>
 
-  <main class="container">
-    <section class="panel favorites-panel" aria-labelledby="favorites-title">
-      <div class="favorites-head">
-        <h2 id="favorites-title">Quick Access</h2>
-        <button id="clear-favorites-btn" class="tiny-btn" type="button">Clear All</button>
+  <main>
+    <h1>Find a station QR code</h1>
+    <p class="muted">Works with RailOne, which replaced the UTS app.</p>
+
+    <form id="search-form" class="card" role="search" autocomplete="off">
+      <label for="query">Station name or code</label>
+      <input id="query" type="search" placeholder="New Delhi or NDLS" enterkeyhint="search" disabled />
+      <div class="filters">
+        <label class="sr-only" for="state">State or union territory</label>
+        <select id="state"><option value="">All states</option></select>
+        <button id="near" class="button" type="button">Near me</button>
       </div>
-      <div id="favorites-list" class="favorites-list" aria-live="polite"></div>
+    </form>
+
+    <section id="favorites" class="saved" hidden><h2>Saved</h2><div id="favorites-list" class="chips"></div></section>
+    <section id="recent" class="saved" hidden><h2>Recent</h2><div id="recent-list" class="chips"></div></section>
+
+    <section id="detail" class="card detail" aria-live="polite" hidden></section>
+
+    <p id="status" class="muted" role="status">Loading stations…</p>
+    <ul id="results" class="results"></ul>
+
+    <section class="notice">
+      <p>This is an unofficial helper and is not linked to Indian Railways. QR codes belong to their owners. Use them only as railway rules allow.</p>
+      <p>QR codes sourced from <a href="https://utsqrcode.co.in/" target="_blank" rel="noopener noreferrer">utsqrcode.co.in</a>. Station names and locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</p>
     </section>
-
-    <section class="finder-section" aria-label="Find and result">
-      <section class="panel search-panel" aria-labelledby="search-title">
-        <h2 id="search-title">Find QR Code</h2>
-
-        <form id="search-form" class="search-grid" autocomplete="off">
-          <label class="field" for="state-input">
-            <span>State / UT</span>
-            <input id="state-input" list="state-options" placeholder="Type code or name (example: DL or Delhi)" />
-            <datalist id="state-options"></datalist>
-          </label>
-
-          <label class="field" for="station-input">
-            <span>Station Code</span>
-            <input id="station-input" list="station-options" placeholder="Type station code (example: NDLS)" />
-            <datalist id="station-options"></datalist>
-          </label>
-
-          <button id="find-btn" type="submit">Show QR</button>
-        </form>
-
-        <div class="action-row">
-          <button id="share-btn" class="secondary-btn" type="button">Copy Share Link</button>
-          <button id="favorite-btn" class="secondary-btn" type="button" disabled>Add to Favorites</button>
-        </div>
-
-        <p id="meta-info" class="meta" aria-live="polite"></p>
-        <p id="action-status" class="meta" aria-live="polite"></p>
-      </section>
-
-      <section class="panel result-panel" aria-labelledby="result-title">
-        <h2 id="result-title">Result</h2>
-        <div id="result" class="result-empty" aria-live="polite">
-          Select a state and station code to view the QR.
-        </div>
-      </section>
-    </section>
-
-    <section class="panel disclaimer" aria-labelledby="notice-title">
-      <h2 id="notice-title">Notice</h2>
-      <p>
-        This is an unofficial helper page for commuters. QR assets belong to their respective owner.
-        The owner retains full rights over all QR codes.
-      </p>
-      <p>
-        QR Code sourced from <strong><a href="https://utsqrcode.co.in/" target="_blank"
-            rel="noopener noreferrer">utsqrcode.co.in</a></strong>
-      </p>
-      <p>
-        Some station entries are currently marked as missing and will be added later.
-      </p>
-    </section>
-
-    <section class="panel submit-panel" aria-labelledby="submit-title">
-      <h2 id="submit-title">Share Missing QR Code via GitHub Issue</h2>
-      <p class="submit-intro">
-        Have a missing station QR? Please open a GitHub issue and upload the QR image in the issue description or
-        comments.
-      </p>
-
-      <div class="submit-issue-actions">
-        <a class="issue-btn"
-          href="https://github.com/mridun-gupta/utsqr-directory/issues/new?title=Add%20Missing%20UTS%20QR%20Code&body=Please%20fill%20the%20details%20below.%0A%0AState%2FUT%20Code%3A%20%0AStation%20Code%3A%20%0AStation%20Name%3A%20%0A%0APlease%20attach%20or%20drag%20the%20QR%20image%20in%20this%20issue.%0ASource%20or%20notes%3A%20"
-          target="_blank" rel="noopener noreferrer">Create GitHub Issue</a>
-        <a class="issue-btn secondary-btn" href="https://github.com/mridun-gupta/utsqr-directory/issues" target="_blank"
-          rel="noopener noreferrer">View Existing Issues</a>
-      </div>
-
-      <div class="submit-history">
-        <h3>How to Submit Properly</h3>
-        <ul class="issue-steps">
-          <li>Click Create GitHub Issue.</li>
-          <li>Fill state code, station code, and station name.</li>
-          <li>Upload QR image directly in the issue.</li>
-          <li>Submit issue. We will review and add it.</li>
-        </ul>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <p class="copyright-row">
-        © 2026. A
-        <span class="owner-hover" tabindex="0">Mridun Gupta
-          <span class="owner-popover" role="menu" aria-label="Follow links">
-            <a role="menuitem" href="https://github.com/mridun-gupta" target="_blank"
-              rel="noopener noreferrer">GitHub</a>
-            <a role="menuitem" href="https://www.linkedin.com/in/mridun-gupta" target="_blank"
-              rel="noopener noreferrer">LinkedIn</a>
-            <a role="menuitem" href="mailto:gmridun+utsqrcode@gmail.com">Email</a>
-          </span>
-        </span>
-        project. <a href="LICENSE">License</a>. Made with ❤️ in Haryana, India.
-      </p>
-    </div>
+  <footer>
+    <a href="privacy.html">Privacy</a>
+    <a href="disclaimer.html">Disclaimer</a>
+    <a href="https://github.com/mridun-gupta/utsqr-directory" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="mailto:gmridun+utsqrcode@gmail.com">Contact</a>
+    <span>© 2026-2027 Mridun Gupta. Made with ❤️ in Haryana, India.</span>
   </footer>
 
-  <script src="data/manifest.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
-
 </html>
