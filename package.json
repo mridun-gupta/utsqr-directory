@@ -1,0 +1,27 @@
+{
+  "name": "utsqr-directory",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Unofficial finder for Indian Railways station QR codes",
+  "license": "MIT",
+  "author": "Mridun Gupta",
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || >=24"
+  },
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "data:names": "node scripts/refresh-names.mjs",
+    "dev": "npm run data && vite",
+    "build": "npm run data && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "verify:qr": "node scripts/verify-qr.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "zxing-wasm": "^3.1.9"
+  }
+}

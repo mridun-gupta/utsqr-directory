@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uts-qrcode.vercel.app/sitemap.xml
