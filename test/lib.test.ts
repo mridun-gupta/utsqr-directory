@@ -8,6 +8,8 @@ const stations = toStations({
     ["NDLS", "DL", 1, "New Delhi", 28.643, 77.222],
     ["DLI", "DL", 1, "Old Delhi", 28.661, 77.228],
     ["PRN", "UP", 0, "", null, null],
+    ["CSMT", "DL", 1, "Mumbai CSMT", null, null, "victoria"],
+    ["NZM", "DL", 1, "Hazrat Nizamuddin Junction", null, null],
   ],
 });
 const codes = (list: { code: string }[]) => list.map((s) => s.code);
@@ -16,6 +18,11 @@ describe("search", () => {
   it("puts an exact code first", () => expect(codes(search(stations, "ndls"))).toEqual(["NDLS"]));
   it("matches words inside a name", () => expect(codes(search(stations, "delhi"))).toEqual(["DLI", "NDLS"]));
   it("filters by state", () => expect(codes(search(stations, "", "AP"))).toEqual(["BZA"]));
+  it("finds a renamed city by its old name", () => expect(codes(search(stations, "bombay"))).toEqual(["CSMT"]));
+  it("finds a station by another name", () => expect(codes(search(stations, "victoria"))).toEqual(["CSMT"]));
+  it("matches shortened words", () => expect(codes(search(stations, "h nizamuddin"))).toEqual(["NZM"]));
+  it("forgives a spelling mistake", () => expect(codes(search(stations, "nizamudin"))).toEqual(["NZM"]));
+  it("does not guess at nonsense", () => expect(search(stations, "zzzz")).toEqual([]));
   it("returns nothing for an empty query", () => expect(search(stations, "  ")).toEqual([]));
 });
 
