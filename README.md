@@ -1,6 +1,6 @@
 # UTS QR Finder (Unofficial)
 
-Author: Mridun Gupta · Last updated: 2027-01-01T17:36:03+05:30
+Author: Mridun Gupta · Last updated: 2027-01-01T18:29:28+05:30
 
 Search Indian Railways stations by name or code and open the station QR code used for unreserved tickets in RailOne (which replaced the UTS app). Live at <https://uts-qrcode.vercel.app>.
 
@@ -52,5 +52,6 @@ A build stops on an invalid image, an unknown state folder or a station listed t
 ## Credits and licence
 
 - QR codes sourced from [utsqrcode.co.in](https://utsqrcode.co.in/) and [MyStationQR](https://mystationqr.com/), with their owners' agreement. The images belong to their rights holders and are not covered by this repository's licence.
+- Station names missing from OpenStreetMap come from [MyStationQR](https://mystationqr.com/) and [codingstark](https://utsqrcode.codingstark.com/), with their owners' agreement.
 - Station names and locations © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL. `data/station-names.json` is shared under the same licence.
 - Code is under the [MIT licence](LICENSE).
