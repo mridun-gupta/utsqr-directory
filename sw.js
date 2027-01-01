@@ -1,4 +1,4 @@
-const CACHE_VERSION = "uts-qr-v1";
+const CACHE_VERSION = "uts-qr-v2";
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -71,21 +71,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Network first, so returning visitors get new releases. Cache is the offline fallback.
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) {
-        return cached;
-      }
-
-      return fetch(event.request).then((response) => {
+    fetch(event.request)
+      .then((response) => {
         if (response && response.status === 200) {
-          return caches.open(RUNTIME_CACHE).then((cache) => {
-            cache.put(event.request, response.clone());
-            return response;
-          });
+          const copy = response.clone();
+          caches.open(RUNTIME_CACHE).then((cache) => cache.put(event.request, copy));
         }
         return response;
-      });
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });

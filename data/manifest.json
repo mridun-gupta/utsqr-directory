@@ -39047,8 +39047,8 @@
                                         },
                                         {
                                             "code":  "PRN",
-                                            "file":  "qr_codes/UP/PRN.png",
-                                            "status":  "available"
+                                            "file":  null,
+                                            "status":  "missing"
                                         },
                                         {
                                             "code":  "PRRB",
