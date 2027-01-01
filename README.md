@@ -1,6 +1,6 @@
 # UTS QR Finder (Unofficial)
 
-Author: Mridun Gupta · Last updated: 2027-01-01T18:29:28+05:30
+Author: Mridun Gupta · Last updated: 2027-01-01T18:52:57+05:30
 
 Search Indian Railways stations by name or code and open the station QR code used for unreserved tickets in RailOne (which replaced the UTS app). Live at <https://uts-qrcode.vercel.app>.
 
@@ -34,6 +34,8 @@ npm run dev
 | `npm run data:names` | Refreshes station names from OpenStreetMap |
 
 ## Adding QR codes
+
+Every pull request is checked automatically: tests, every QR image, and the build.
 
 1. Save the image as `qr_codes/<STATE>/<CODE>.png`. Windows reserves names such as `PRN` and `CON`, so save those as `PRN_.png`.
 2. Run `npm run verify:qr` and `npm run build`.
