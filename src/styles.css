@@ -20,9 +20,13 @@ body {
 }
 
 .top, main, footer { max-width: 34rem; margin-inline: auto; padding-inline: 1rem; }
-.top { display: flex; align-items: center; gap: 0.6rem; padding-block: 0.9rem; }
-.brand { font-weight: 700; color: inherit; text-decoration: none; margin-right: auto; }
-.tag { font-size: 0.75rem; border: 1px solid var(--line); border-radius: 99px; padding: 0.1rem 0.6rem; color: var(--soft); }
+html { scroll-padding-top: 5rem; }
+.top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.6rem; padding-block: max(0.6rem, env(safe-area-inset-top)) 0.6rem; background: var(--paper); }
+.top form { flex: 1; min-width: 0; }
+.top input { margin: 0; background: var(--card); }
+.brand { flex: none; }
+.brand img { display: block; }
+body.searching .intro { display: none; }
 
 h1 { font-size: 1.6rem; line-height: 1.2; margin: 0.5rem 0 0; }
 h2 { font-size: 1rem; margin: 0 0 0.4rem; }

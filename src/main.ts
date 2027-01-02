@@ -78,7 +78,26 @@ function row(station: Station, extra = ""): HTMLLIElement {
   return item;
 }
 
+/** While searching, results sit right under the bar: the open station and the heading make way. */
+function searching(on: boolean): void {
+  document.body.classList.toggle("searching", on);
+  if (!on || detail.hidden) return;
+  listScroll = 0;
+  opener = null;
+  const opened = (history.state as { opened?: boolean } | null)?.opened;
+  hide();
+  if (opened) {
+    history.back();
+  } else {
+    const url = new URL(location.href);
+    url.search = "";
+    history.replaceState(null, "", url);
+  }
+  scrollTo(0, 0);
+}
+
 function renderResults(): void {
+  searching(Boolean(query.value.trim() || stateSelect.value));
   const hits = search(stations, query.value, stateSelect.value);
   results.replaceChildren(...hits.map((s) => row(s)));
   status.textContent = !query.value.trim() && !stateSelect.value
@@ -122,6 +141,8 @@ function stationUrl(station: Station): URL {
 
 /** Opens a station from a tap: one history entry, so Back closes it. */
 function open(station: Station): void {
+  // The list stays below the card; only the heading comes back.
+  document.body.classList.remove("searching");
   opener = document.activeElement as HTMLElement | null;
   if (detail.hidden) {
     listScroll = scrollY;
@@ -248,6 +269,7 @@ function findNearby(): void {
     return;
   }
   status.textContent = "Finding stations near you…";
+  searching(true);
   navigator.geolocation.getCurrentPosition(
     ({ coords }) => {
       query.value = "";
