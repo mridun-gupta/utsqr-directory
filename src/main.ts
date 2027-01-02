@@ -346,3 +346,5 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
 }
 
 void start();
+
+document.getElementById("year")!.textContent = String(new Date().getFullYear());
