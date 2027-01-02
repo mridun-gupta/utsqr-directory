@@ -27,24 +27,25 @@
 <body>
   <a class="skip" href="#main">Skip to search</a>
   <header class="top">
-    <a class="brand" href="./">UTS QR Finder</a>
-    <span class="tag">Unofficial</span>
-    <button id="install" class="button" type="button" hidden>Install app</button>
+    <a class="brand" href="./" aria-label="UTS QR Finder home"><img src="assets/icons/icon.svg" alt="" width="40" height="40" /></a>
+    <form id="search-form" role="search" autocomplete="off">
+      <label class="sr-only" for="query">Station name or code</label>
+      <input id="query" type="search" placeholder="Station name or code" enterkeyhint="search" name="q" spellcheck="false" />
+    </form>
   </header>
 
   <main id="main">
-    <h1>Find a station QR code</h1>
-    <p class="muted">Works with RailOne, which replaced the UTS app.</p>
+    <div class="intro">
+      <h1>Find a station QR code</h1>
+      <p class="muted">Unofficial. Works with RailOne, which replaced the UTS app.</p>
+    </div>
 
-    <form id="search-form" class="card" role="search" autocomplete="off">
-      <label for="query">Station name or code</label>
-      <input id="query" type="search" placeholder="New Delhi or NDLS" enterkeyhint="search" name="q" spellcheck="false" />
-      <div class="filters">
-        <label class="sr-only" for="state">State or union territory</label>
-        <select id="state"><option value="">All states</option></select>
-        <button id="near" class="button" type="button">Near me</button>
-      </div>
-    </form>
+    <div class="filters">
+      <label class="sr-only" for="state">State or union territory</label>
+      <select id="state"><option value="">All states</option></select>
+      <button id="near" class="button" type="button">Near me</button>
+      <button id="install" class="button" type="button" hidden>Install app</button>
+    </div>
 
     <section id="detail" class="card detail" hidden></section>
 
